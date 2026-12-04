@@ -10,13 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_013019) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_174632) do
   create_table "boards", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "position", default: 1, null: false
     t.index ["position"], name: "index_boards_on_position"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
   create_table "tasks", force: :cascade do |t|
@@ -32,6 +41,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_013019) do
     t.index ["view_id"], name: "index_tasks_on_view_id"
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email_address", null: false
+    t.string "password_digest", null: false
+    t.string "time_zone", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
+  end
+
   create_table "views", force: :cascade do |t|
     t.string "name", null: false
     t.integer "position", default: 1, null: false
@@ -42,6 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_013019) do
     t.index ["position"], name: "index_views_on_position"
   end
 
+  add_foreign_key "sessions", "users"
   add_foreign_key "tasks", "views"
   add_foreign_key "views", "boards"
 end

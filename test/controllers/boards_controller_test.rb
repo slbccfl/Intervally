@@ -4,6 +4,7 @@ class BoardsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @default = boards(:default)
     @board = boards(:secondary)
+    sign_in_as users(:one)
   end
 
   test "should get new" do

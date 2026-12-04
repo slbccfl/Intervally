@@ -4,6 +4,7 @@ class ViewsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @view = views(:secondary)
     @unassigned = views(:unassigned)
+    sign_in_as users(:one)
   end
 
   test "should get new" do

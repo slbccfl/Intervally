@@ -3,6 +3,7 @@ require "test_helper"
 class TasksControllerTest < ActionDispatch::IntegrationTest
   setup do
     @task = tasks(:one)
+    sign_in_as users(:one)
   end
 
   test "should get new" do
