@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   resource :session
+  resource :sign_up, only: %i[ new create ]
   get "up" => "rails/health#show", as: :rails_health_check
 
   root to: "boards#root"
