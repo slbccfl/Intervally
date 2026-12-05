@@ -56,6 +56,10 @@ class UserTest < ActiveSupport::TestCase
     assert_includes user.errors[:time_zone], "is not a recognized time zone"
   end
 
+  test "accepts an international time zone" do
+    assert build_user(time_zone: "London").valid?
+  end
+
   test "an existing user can be updated without supplying a password" do
     assert users(:one).update(time_zone: "Eastern Time (US & Canada)")
   end
