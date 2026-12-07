@@ -23,7 +23,7 @@ class BoardTest < ActiveSupport::TestCase
   end
 
   test "destroying a board reassigns its views to the Default board" do
-    board = Board.create!(name: "Temp Board")
+    board = Board.create!(name: "Temp Board", user: users(:one))
     view = View.create!(name: "Temp View", board: board)
 
     board.destroy
@@ -32,7 +32,7 @@ class BoardTest < ActiveSupport::TestCase
   end
 
   test "destroying a board does not delete its views" do
-    board = Board.create!(name: "Temp Board")
+    board = Board.create!(name: "Temp Board", user: users(:one))
     View.create!(name: "Temp View", board: board)
 
     assert_no_difference("View.count") do

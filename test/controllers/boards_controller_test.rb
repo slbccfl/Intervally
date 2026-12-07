@@ -68,7 +68,7 @@ class BoardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy board and reassign its views to default" do
-    board = Board.create!(name: "Temp Board")
+    board = Board.create!(name: "Temp Board", user: users(:one))
     view = View.create!(name: "Temp View", board: board)
 
     assert_difference("Board.count", -1) do
@@ -79,7 +79,7 @@ class BoardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should show flash message with no reassignment clause when board has no views" do
-    board = Board.create!(name: "Empty Board")
+    board = Board.create!(name: "Empty Board", user: users(:one))
 
     delete board_url(board), headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -89,7 +89,7 @@ class BoardsControllerTest < ActionDispatch::IntegrationTest
     end
 
   test "should show flash message with reassigned view count" do
-    board = Board.create!(name: "Temp Board")
+    board = Board.create!(name: "Temp Board", user: users(:one))
     View.create!(name: "Temp View 1", board: board)
     View.create!(name: "Temp View 2", board: board)
 

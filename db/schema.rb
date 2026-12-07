@@ -10,13 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_174632) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_010840) do
   create_table "boards", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "position", default: 1, null: false
+    t.integer "user_id", null: false
     t.index ["position"], name: "index_boards_on_position"
+    t.index ["user_id"], name: "index_boards_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -60,6 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_174632) do
     t.index ["position"], name: "index_views_on_position"
   end
 
+  add_foreign_key "boards", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "tasks", "views"
   add_foreign_key "views", "boards"

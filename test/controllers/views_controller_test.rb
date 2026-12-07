@@ -87,7 +87,7 @@ class ViewsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create view on the given board" do
-    board = Board.create!(name: "Weekly")
+    board = Board.create!(name: "Weekly", user: users(:one))
 
     assert_difference("View.count") do
       post views_url, params: { view: { name: "New Weekly View" }, board_id: board.id }
@@ -97,7 +97,7 @@ class ViewsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create view with turbo stream and append to board grid" do
-    board = Board.create!(name: "Weekly")
+    board = Board.create!(name: "Weekly", user: users(:one))
 
     assert_difference("View.count") do
       post views_url,
@@ -110,7 +110,7 @@ class ViewsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should reassign view to a different board and remove it from the page" do
-    other_board = Board.create!(name: "Other Board")
+    other_board = Board.create!(name: "Other Board", user: users(:one))
 
     patch reassign_board_view_url(@view), params: { board_id: other_board.id }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -121,7 +121,7 @@ class ViewsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should place a reassigned view at the end of the target board's list" do
-    other = Board.create!(name: "Other Board")
+    other = Board.create!(name: "Other Board", user: users(:one))
     View.create!(name: "First", board: other)
     View.create!(name: "Second", board: other)
 

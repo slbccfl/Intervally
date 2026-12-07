@@ -1,7 +1,9 @@
 class Board < ApplicationRecord
   DEFAULT_NAME = "Default"
 
-  acts_as_list
+  acts_as_list scope: :user_id
+
+  belongs_to :user
 
   has_many :views
 

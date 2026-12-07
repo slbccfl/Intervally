@@ -23,7 +23,7 @@ class BoardsController < ApplicationController
   end
 
   def create
-    @board = Board.new(board_params)
+    @board = Current.user.boards.build(board_params)
 
     respond_to do |format|
       if @board.save

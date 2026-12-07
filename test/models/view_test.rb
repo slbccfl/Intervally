@@ -27,7 +27,7 @@ class ViewTest < ActiveSupport::TestCase
   end
 
   test "reordering views in one board does not affect another board's positions" do
-    other = Board.create!(name: "Other Board")
+    other = Board.create!(name: "Other Board", user: users(:one))
     first = View.create!(name: "First", board: other)
     second = View.create!(name: "Second", board: other)
 
