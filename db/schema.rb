@@ -10,15 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_010840) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_030057) do
   create_table "boards", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "position", default: 1, null: false
     t.integer "user_id", null: false
+    t.boolean "is_default", default: false, null: false
     t.index ["position"], name: "index_boards_on_position"
     t.index ["user_id"], name: "index_boards_on_user_id"
+    t.index ["user_id"], name: "index_boards_on_user_id_where_default", unique: true, where: "is_default"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -58,6 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_010840) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "board_id", null: false
+    t.boolean "is_unassigned", default: false, null: false
     t.index ["board_id"], name: "index_views_on_board_id"
     t.index ["position"], name: "index_views_on_position"
   end
