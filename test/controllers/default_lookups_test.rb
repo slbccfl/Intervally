@@ -2,8 +2,8 @@ require "test_helper"
 
 class DefaultLookupsTest < ActionDispatch::IntegrationTest
   setup do
-    @default = Board.create!(name: "Default", user: users(:two), is_default: true)
-    @unassigned = View.create!(name: "Unassigned", board: @default, is_unassigned: true)
+    @default = boards(:two_default)
+    @unassigned = views(:two_unassigned)
     sign_in_as users(:two)
   end
 

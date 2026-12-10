@@ -12,10 +12,9 @@ class BoardOwnershipTest < ActiveSupport::TestCase
     second = Board.create!(name: "Second", user: users(:two))
     user_one_positions = users(:one).boards.order(:id).pluck(:id, :position)
 
-    first.insert_at(2)
+    first.move_to_bottom
 
-    assert_equal 2, first.reload.position
-    assert_equal 1, second.reload.position
+    assert_equal [ second.id, first.id ], users(:two).boards.where(id: [ first.id, second.id ]).order(:position).pluck(:id)
     assert_equal user_one_positions, users(:one).boards.order(:id).pluck(:id, :position)
   end
 
@@ -25,9 +24,9 @@ class BoardOwnershipTest < ActiveSupport::TestCase
     assert_includes users(:one).tasks, tasks(:one)
   end
 
-  test "a user with no boards has no views or tasks" do
-    assert_empty users(:two).boards
-    assert_empty users(:two).views
+  test "a user reaches only their own views and tasks" do
+    assert_equal [ views(:two_unassigned) ], users(:two).views.to_a
+    assert_not_includes users(:one).views, views(:two_unassigned)
     assert_empty users(:two).tasks
   end
 end

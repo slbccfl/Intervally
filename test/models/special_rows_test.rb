@@ -14,13 +14,13 @@ class SpecialRowsTest < ActiveSupport::TestCase
   end
 
   test "destroying a board moves its views to the owner's Default board, not another user's" do
-    other_default = Board.create!(name: "Default", user: users(:two), is_default: true)
+    other_views_before = boards(:two_default).views.count
     view = View.create!(name: "Moves", board: boards(:secondary))
 
     boards(:secondary).destroy
 
     assert_equal boards(:default).id, view.reload.board_id
-    assert_equal 0, other_default.views.count
+    assert_equal other_views_before, boards(:two_default).views.count
   end
 
   test "the database allows only one marked Default board per user" do
@@ -42,14 +42,13 @@ class SpecialRowsTest < ActiveSupport::TestCase
   end
 
   test "destroying a view moves its tasks to the owner's Unassigned view, not another user's" do
-    other_board = Board.create!(name: "Default", user: users(:two), is_default: true)
-    other_unassigned = View.create!(name: "Unassigned", board: other_board, is_unassigned: true)
+    other_tasks_before = views(:two_unassigned).tasks.count
     task = Task.create!(title: "Moves", due_on: Date.current, view: views(:secondary))
 
     views(:secondary).destroy
 
     assert_equal views(:unassigned).id, task.reload.view_id
-    assert_equal 0, other_unassigned.tasks.count
+    assert_equal other_tasks_before, views(:two_unassigned).tasks.count
   end
 
   test "a user can have only one Unassigned view" do
@@ -59,8 +58,8 @@ class SpecialRowsTest < ActiveSupport::TestCase
   end
 
   test "each user can have their own Unassigned view" do
-    board = Board.create!(name: "Default", user: users(:two), is_default: true)
-    assert View.new(name: "Unassigned", board: board, is_unassigned: true).valid?
+    assert_not_equal views(:unassigned).board.user_id, views(:two_unassigned).board.user_id
+    assert views(:two_unassigned).valid?
   end
 
   test "an existing Unassigned view stays valid" do

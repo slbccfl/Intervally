@@ -6,3 +6,10 @@ default:
 secondary:
   name: Secondary Board
   user: one
+
+two_default:
+  name: Default
+  user: two
+  is_default: true
+  position: 1
+  

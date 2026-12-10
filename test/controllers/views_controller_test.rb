@@ -79,11 +79,11 @@ class ViewsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "strong params should not permit position" do
-    view_count_before = View.count
+    default_board_views_before = boards(:default).views.count
 
     post views_url, params: { view: { name: "Position Test", position: 99 } }
 
-    assert_equal view_count_before + 1, View.find_by!(name: "Position Test").position
+    assert_equal default_board_views_before + 1, View.find_by!(name: "Position Test").position
   end
 
   test "should create view on the given board" do

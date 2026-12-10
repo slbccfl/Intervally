@@ -10,3 +10,9 @@ secondary:
   name: Secondary View
   position: 2
   board: default
+
+two_unassigned:
+  name: Unassigned
+  position: 1
+  board: two_default
+  is_unassigned: true
