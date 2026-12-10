@@ -8,14 +8,5 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-# Single-user-era stopgap, removed in Multi-user: 4 (a User callback creates these rows then).
-# A Board needs an owner, so a database with no user gets nothing until someone signs up.
-default_board = Board.find_by(is_default: true)
-default_board ||= User.order(:id).first&.boards&.create!(name: Board::DEFAULT_NAME, is_default: true)
-
-if default_board
-  View.find_or_create_by!(is_unassigned: true) do |view|
-    view.name = View::UNASSIGNED_NAME
-    view.board = default_board
-  end
-end
+# No records are required for a fresh database. Each user's Default Board and
+# Unassigned View are created by the after_create callback on User.
