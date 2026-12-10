@@ -2,7 +2,7 @@ class BoardsController < ApplicationController
   before_action :set_board, only: %i[ show edit update destroy move ]
 
   def root
-    redirect_to board_path(Board.find_by!(name: Board::DEFAULT_NAME))
+    redirect_to board_path(Current.user.boards.find_by!(is_default: true))
   end
 
   def show

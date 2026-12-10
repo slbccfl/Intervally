@@ -132,7 +132,7 @@ class TasksController < ApplicationController
     end
 
     def default_view_id
-      View.find_by!(name: View::UNASSIGNED_NAME).id
+      Current.user.views.find_by!(is_unassigned: true).id
     end
 
     # Only allow a list of trusted parameters through.

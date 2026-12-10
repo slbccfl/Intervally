@@ -105,6 +105,6 @@ class ViewsController < ApplicationController
     end
 
     def default_board_id
-      Board.find_by!(name: Board::DEFAULT_NAME).id
+      Current.user.boards.find_by!(is_default: true).id
     end
 end
