@@ -18,6 +18,14 @@ class SignUpsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Eastern Time (US & Canada)", User.find_by!(email_address: "new@example.com").time_zone
   end
 
+  test "a new account lands on its own Default board" do
+    post sign_up_url, params: { user: valid_params }
+    follow_redirect!
+    follow_redirect!
+    assert_response :success
+    assert_equal User.find_by!(email_address: "new@example.com").boards.find_by!(is_default: true), assigns(:board)
+  end
+
   test "should not create a user when the password confirmation does not match" do
     assert_no_difference "User.count" do
       post sign_up_url, params: { user: valid_params(password_confirmation: "different123") }
