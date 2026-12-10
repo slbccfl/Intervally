@@ -1,6 +1,7 @@
 default:
   name: Default
   user: one
+  is_default: true
 
 secondary:
   name: Secondary Board

@@ -4,6 +4,7 @@ unassigned:
   name: Unassigned
   position: 1
   board: default
+  is_unassigned: true
 
 secondary:
   name: Secondary View

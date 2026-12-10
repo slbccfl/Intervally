@@ -1,4 +1,6 @@
 class Board < ApplicationRecord
+  # The name a user's Default Board is given when it is created. The row itself
+  # is identified by the is_default marker, so the name is an ordinary label.
   DEFAULT_NAME = "Default"
 
   acts_as_list scope: :user_id
@@ -13,7 +15,7 @@ class Board < ApplicationRecord
   before_destroy :reassign_views_to_default
 
   def default?
-    name == DEFAULT_NAME
+    is_default?
   end
 
   private
@@ -26,6 +28,6 @@ class Board < ApplicationRecord
   end
 
   def reassign_views_to_default
-    views.update_all(board_id: Board.find_by!(name: DEFAULT_NAME).id)
+    views.update_all(board_id: user.boards.find_by!(is_default: true).id)
   end
 end
