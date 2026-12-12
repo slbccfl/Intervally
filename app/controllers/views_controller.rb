@@ -3,8 +3,7 @@ class ViewsController < ApplicationController
 
   # GET /views/new
   def new
-    @view = View.new
-    @view.board_id = params[:board_id].presence || default_board_id
+    @view = View.new(board: target_board)
   end
 
   # PATCH /views/1/move
@@ -14,7 +13,7 @@ class ViewsController < ApplicationController
   end
 
   def reassign_board
-    @view.update!(board_id: params[:board_id])
+    @view.update!(board: Current.user.boards.find(params[:board_id]))
     @view.move_to_bottom
 
     respond_to do |format|
@@ -28,7 +27,8 @@ class ViewsController < ApplicationController
 
   # POST /views
   def create
-    @view = View.new(view_params.merge(board_id: params[:board_id].presence || default_board_id))
+    @view = View.new(view_params)
+    @view.board = target_board
 
     respond_to do |format|
       if @view.save
@@ -97,14 +97,20 @@ class ViewsController < ApplicationController
 
   private
     def set_view
-      @view = View.find(params.expect(:id))
+      @view = Current.user.views.find(params.expect(:id))
     end
 
     def view_params
       params.expect(view: [ :name ])
     end
 
-    def default_board_id
-      Current.user.boards.find_by!(is_default: true).id
+    # The Board a new View goes on: the one named in the request if it is the
+    # signed-in user's (otherwise 404), or the user's Default Board.
+    def target_board
+      if params[:board_id].present?
+        Current.user.boards.find(params[:board_id])
+      else
+        Current.user.boards.find_by!(is_default: true)
+      end
     end
 end
