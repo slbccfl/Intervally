@@ -6,7 +6,7 @@ class BoardsController < ApplicationController
   end
 
   def show
-    @boards = Board.order(:position)
+    @boards = Current.user.boards.order(:position)
     @views = @board.views.order(:position)
   end
 
@@ -99,7 +99,7 @@ class BoardsController < ApplicationController
   private
 
   def set_board
-    @board = Board.find(params.expect(:id))
+    @board = Current.user.boards.find(params.expect(:id))
   end
 
   def board_params
