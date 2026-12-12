@@ -7,4 +7,14 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   add_flash_types :success, :error, :warning, :info
+
+  # Runs each request in the signed-in user's time zone, so Date.current (and
+  # the urgency sort and due labels built on it) follow that user. Signed-out
+  # requests (sign-in, sign-up) keep the app's configured zone.
+  around_action :use_user_time_zone
+
+  private
+    def use_user_time_zone(&block)
+      Time.use_zone(Current.user&.time_zone || Time.zone, &block)
+    end
 end
