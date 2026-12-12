@@ -3,7 +3,7 @@ class TasksController < ApplicationController
 
   # GET /tasks/new
   def new
-    @task = Task.new(view_id: params[:view_id].presence || default_view_id)
+    @task = Task.new(view_id: target_view_id(params[:view_id]))
   end
 
   # GET /tasks/1/edit
@@ -12,7 +12,7 @@ class TasksController < ApplicationController
 
   # POST /tasks
   def create
-    @task = Task.new(task_params.merge(view_id: task_params[:view_id].presence || default_view_id))
+    @task = Task.new(task_params.merge(view_id: target_view_id(task_params[:view_id])))
 
     respond_to do |format|
       if @task.save
@@ -33,7 +33,7 @@ class TasksController < ApplicationController
 
   # PATCH/PUT /tasks/1
   def update
-    if @task.update(task_params)
+    if @task.update(scoped_task_params)
       respond_to do |format|
         flash[:notice] = "Task updated."
         format.turbo_stream do
@@ -43,7 +43,7 @@ class TasksController < ApplicationController
           ]
 
           if @task.saved_change_to_view_id?
-            old_view = View.find(@task.view_id_before_last_save)
+            old_view = Current.user.views.find(@task.view_id_before_last_save)
             streams << turbo_stream.replace("task-list-#{old_view.id}", partial: "tasks/task_list", locals: { tasks: old_view.tasks.sorted_by_urgency, dom_id: "task-list-#{old_view.id}" })
           end
 
@@ -91,7 +91,7 @@ class TasksController < ApplicationController
 
   # PATCH /tasks/1/reassign_view
   def reassign_view
-    new_view = View.find(params.expect(:view_id))
+    new_view = Current.user.views.find(params.expect(:view_id))
     old_view = @task.view
 
     if @task.update(view: new_view)
@@ -128,11 +128,25 @@ class TasksController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_task
-      @task = Task.find(params.expect(:id))
+      @task = Current.user.tasks.find(params.expect(:id))
     end
 
-    def default_view_id
-      Current.user.views.find_by!(is_unassigned: true).id
+    # The View a Task goes on: an explicit view_id must be one of the signed-in
+    # user's Views (otherwise 404); with none given, the user's Unassigned view.
+    def target_view_id(view_id)
+      if view_id.present?
+        Current.user.views.find(view_id).id
+      else
+        Current.user.views.find_by!(is_unassigned: true).id
+      end
+    end
+
+    # task_params with any view_id checked the same way, for updates (a missing
+    # view_id leaves the Task where it is).
+    def scoped_task_params
+      return task_params if task_params[:view_id].blank?
+
+      task_params.merge(view_id: target_view_id(task_params[:view_id]))
     end
 
     # Only allow a list of trusted parameters through.
