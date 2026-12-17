@@ -46,8 +46,10 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Replace the default in-process memory cache store with a durable alternative.
-  config.cache_store = :solid_cache_store
+  # In-process memory cache. The Solid Cache table does not exist in the production
+  # database, and the only cache user is rate_limit on sign-in and sign-up. The store
+  # is per process and resets on restart; each web worker counts separately.
+  config.cache_store = :memory_store
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   config.active_job.queue_adapter = :solid_queue
