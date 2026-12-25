@@ -1,7 +1,7 @@
 <!-- A Task Card --> 
-<div id="<%= dom_id task %>" draggable="true" data-controller="task-drag" data-task-drag-task-id-value="<%= task.id %>" data-action="dragstart->task-drag#dragStart" class="h-14 w-60 rounded border border-gray-300 <%= bg_color_for_priority(task.priority) %>">
+<div id="<%= dom_id task %>" draggable="true" data-controller="task-drag" data-task-drag-task-id-value="<%= task.id %>" data-action="dragstart->task-drag#dragStart" class="min-h-14 w-60 rounded border border-gray-300 <%= bg_color_for_priority(task.priority) %>">
   <!-- First row of the card -->
-  <div class="flex h-4/10">
+  <div class="flex">
     <!-- Done Checkbox Cell -->
     <div class="justify-center w-1/12">
       <%= form_with url: toggle_status_task_path(task), method: :patch, class: "inline-flex", data: { turbo: true } do %>
@@ -12,7 +12,7 @@
 
     <!-- Task Title Cell -->
     <div class="text-sm font-semibold justify-content w-9/12 <%= task.completed ? 'text-gray-500 line-through font-normal' : 'text-gray-800' %>">
-      <%= button_to edit_task_path(task), method: :get, data: {turbo_frame: "modal"} do %>
+      <%= button_to edit_task_path(task), class: "text-left", method: :get, data: {turbo_frame: "modal"} do %>
         <%= task.title %>
       <% end %>
     </div>
@@ -26,7 +26,7 @@
   </div>
 
   <!-- Second row of the card -->
-  <div class="text-xs text-gray-800 h-3/10 justify-evenly flex">
+  <div class="text-xs text-gray-800 justify-evenly flex">
     <!-- Due Date Cell -->
     <div>
       <%= task.due_on&.strftime("%b %d, %Y") || "No date" %>
@@ -38,7 +38,7 @@
 
   </div>
   <!-- Third row of the card -->
-  <div class="text-xs text-gray-800 h-3/10 justify-evenly flex">
+  <div class="text-xs text-gray-800 justify-evenly flex">
     <!-- Recurrence Cycle Cell -->
     <div class="italic">
       <%= task.cycle.present? ? "Due every #{task.cycle} days" : "One-time task" %>
