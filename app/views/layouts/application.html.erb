@@ -24,7 +24,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-white min-h-screen p-8">
+  <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-white min-h-screen p-8 <%= yield :body_class %>">
     <%= render "application/header" %>
     
     <%= render "application/flashes" %>
