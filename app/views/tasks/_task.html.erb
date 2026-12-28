@@ -41,10 +41,10 @@
   <div class="text-xs text-gray-800 justify-evenly flex">
     <!-- Recurrence Cycle Cell -->
     <div class="italic">
-      <%= task.cycle.present? ? "Due every #{task.cycle} days" : "One-time task" %>
+      <%= task.recurring? ? "Due every #{task.cycle} days" : "One-time task" %>
     </div>
     <!-- Due Ratio -->
-    <% due_ratio = task.cycle ? ((task.due_on - Date.current).to_f / task.cycle.to_i).round(2) : nil %>
+    <% due_ratio = task.recurring? ? ((task.due_on - Date.current).to_f / task.cycle.to_i).round(2) : nil %>
     <div class="italic">
       <%= due_ratio ? "Due Ratio: #{number_with_precision(due_ratio, precision: 2)}" : "" %>
     </div>

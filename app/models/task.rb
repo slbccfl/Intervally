@@ -9,11 +9,18 @@ class Task < ApplicationRecord
 
     scope :sorted_by_urgency, -> { sort_by(&:urgency_sort_key) }
 
-    def urgency_sort_key
-        days_until_due = due_on ? (due_on - Date.current).to_i : 0
-        cycle_value = cycle.present? && cycle.to_i.positive? ? cycle.to_f : Float::INFINITY
-        due_ratio = cycle_value == Float::INFINITY ? Float::INFINITY : (days_until_due / cycle_value)
+    def recurring?
+      cycle.to_i.positive?
+    end
 
-        [ completed? ? 1 : 0, priority.to_i, due_ratio, due_on ]
+    def urgency_sort_key
+        # AI-assisted (Claude, Anthropic): one-time task ranking.
+        # A one-time task counts as a 7-day cycle before its due date and a 1-day cycle once due.
+        days_until_due = due_on ? (due_on - Date.current).to_i : 0
+        recurring = recurring?
+        assumed_cycle = days_until_due.positive? ? 7 : 1
+        due_ratio = days_until_due.fdiv(recurring ? cycle.to_i : assumed_cycle)
+
+        [ completed? ? 1 : 0, priority.to_i, due_ratio, recurring ? 0 : 1, due_on ]
     end
 end

@@ -35,12 +35,47 @@ class TaskTest < ActiveSupport::TestCase
     assert sorted.index(soon) < sorted.index(later)
   end
 
-  test "one-time task (no cycle) sorts after any recurring task at same priority" do
-    recurring = Task.create!(title: "rec", due_on: Date.tomorrow, cycle: 7, view: views(:unassigned), priority: 1)
-    one_time = Task.create!(title: "once", due_on: Date.tomorrow, view: views(:unassigned), priority: 1)
+  test "overdue one-time task counts each day late as a full cycle" do
+    travel_to Time.utc(2027, 1, 15, 3)
+    weekly = create_task(-6, cycle: 7)
+    one_time = create_task(-1)
 
-    sorted = Task.sorted_by_urgency
-    assert sorted.index(recurring) < sorted.index(one_time)
+    assert_equal [ one_time, weekly ], [ weekly, one_time ].sort_by(&:urgency_sort_key)
+  end
+
+  test "one-time task due today sorts after a recurring one due today, ahead of tasks not yet due" do
+    travel_to Time.utc(2027, 1, 15, 3)
+    one_time = create_task(0)
+    weekly = create_task(0, cycle: 7)
+    quarterly = create_task(60, cycle: 90)
+
+    assert_equal [ weekly, one_time, quarterly ], [ quarterly, one_time, weekly ].sort_by(&:urgency_sort_key)
+  end
+
+  test "one-time task due tomorrow sorts ahead of recurring tasks with more of their cycle left" do
+    travel_to Time.utc(2027, 1, 15, 3)
+    one_time = create_task(1)
+    quarterly = create_task(60, cycle: 90)
+    weekly = create_task(6, cycle: 7)
+
+    assert_equal [ one_time, quarterly, weekly ], [ weekly, quarterly, one_time ].sort_by(&:urgency_sort_key)
+  end
+
+  test "one-time task due in 30 days sorts below recurring tasks" do
+    travel_to Time.utc(2027, 1, 15, 3)
+    one_time = create_task(30)
+    quarterly = create_task(60, cycle: 90)
+    weekly = create_task(6, cycle: 7)
+
+    assert_equal [ quarterly, weekly, one_time ], [ one_time, weekly, quarterly ].sort_by(&:urgency_sort_key)
+  end
+
+  test "recurring task wins a ratio tie even when its due date is later" do
+    travel_to Time.utc(2027, 1, 15, 3)
+    one_time = create_task(1)
+    fortnightly = create_task(2, cycle: 14)
+
+    assert_equal [ fortnightly, one_time ], [ one_time, fortnightly ].sort_by(&:urgency_sort_key)
   end
 
   test "sorts tasks with completed last, then priority, then due ratio" do
@@ -62,5 +97,11 @@ class TaskTest < ActiveSupport::TestCase
 
     sorted = Task.sorted_by_urgency
     assert sorted.index(earlier) < sorted.index(later)
+  end
+
+  private
+
+  def create_task(days_until_due, cycle: nil)
+    Task.create!(title: "t", due_on: Date.current + days_until_due, cycle: cycle, priority: 1, view: views(:unassigned))
   end
 end
