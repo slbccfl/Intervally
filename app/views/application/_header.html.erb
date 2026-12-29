@@ -13,6 +13,7 @@
       <%= link_to Current.user.email_address, edit_time_zone_path, title: "Change your time zone", class: "truncate max-w-[10rem] sm:max-w-xs text-sm text-gray-900 dark:text-white underline hover:no-underline" %>
       <%= button_to "Sign out", session_path, method: :delete, class: "text-sm font-medium text-gray-900 dark:text-white border border-gray-400 dark:border-gray-500 rounded-md px-3 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" %>
     <% end %>
+    <%= link_to "Help", help_path, class: "text-sm text-gray-900 dark:text-white underline hover:no-underline" %>
     <span class="text-xs text-gray-400 dark:text-gray-500">v<%= Intervally::VERSION %></span>
   </div>
 </header>
