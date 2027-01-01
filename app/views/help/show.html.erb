@@ -1,5 +1,55 @@
-<div class="max-w-2xl mx-auto">
-  <%= link_to "← Back to Intervally", root_path, class: "text-sm text-blue-600 hover:underline" %>
+<% content_for :body_class, "h-screen flex flex-col" %>
+<div class="w-full max-w-4xl mx-auto flex-1 min-h-0 flex flex-col">
+  <%= link_to "← Back to Intervally", root_path, class: "text-sm text-blue-600 hover:underline self-start" %>
+  <%# AI-assisted (Claude, Anthropic): help text drafted by the author, edited with AI help. %>
+  <div class="flex-1 min-h-0 overflow-y-auto">
+  <h2 class="text-2xl font-bold mt-4 mb-4">Why I built it</h2>
+  <p class="mb-3">Intervally is primarily for managing recurring tasks. Most apps sort by due date, so every task 4 days overdue looks the same. In Intervally, they don't. A weekly task that's 4 days late has missed more than half its cycle, while a monthly task has slipped by very little of its 30-day cycle. Intervally weighs each task against its own cycle, so at the same priority, the weekly one comes first. The same applies before the due date: with two tasks due in 4 days, the monthly one comes first, since less of its cycle remains.</p>
+  <p class="mb-6">I call this an urgency sort: it compares how far a task is from its due date with how often it recurs. This is why I built Intervally. I had seen only one app that did this, and it was discontinued several years ago.</p>
+  <h2 class="text-2xl font-bold mb-4">What you're looking at</h2>
+  <p class="mb-6">Picture a whiteboard with lines dividing it into columns, and a card for each task. In Intervally, the whiteboard is a Board, each column is a View, and the cards are Tasks. Within each column, cards sort themselves by priority, then urgency.</p>
+  <h2 class="text-2xl font-bold mb-4">How I use it</h2>
+  <p class="mb-3">Boards and Views keep tasks in logical groups. One Board might cover car maintenance, another housecleaning with a View for each room. My Daily board has Views for parts of the day (Early AM, Morning, Midday, PM) holding things like exercise, medications and setting up the coffee machine. I check each column as the day goes on to see what's left.</p>
+  <p class="mb-3">A task doesn't have to mean finishing something. My daily development task just means putting in some work on a project. My taxes task changes with the season: every 10 days for most of the year, then more often and at a higher priority as the filing date gets closer.</p>
+  <p class="mb-6">Some cycles are aspirational. I'd like to clean the coffee maker every 34 days, but little happens if I don't, so it has a low priority. It climbs in the urgency sort until I get to it, or when the coffee pot is stained enough to annoy me.</p>
   <h2 class="text-2xl font-bold mb-4">How urgency works</h2>
-  <p>Coming soon.</p>
+  <p class="mb-3">Cards in each View are stacked in layers by priority, with priority 1 on top. Within a layer, they're sorted by urgency: how much of each task's cycle is left. This is the Due Ratio on the card, days until due divided by cycle length. Lower is more urgent, and overdue tasks go negative.</p>
+  <p class="mb-2">For tasks at the same priority, counting a month as 30 days:</p>
+  <table class="mb-3 text-left">
+    <tr><th class="pr-6">Task</th><th class="pr-6">Due</th><th>Due Ratio</th></tr>
+    <tr><td class="pr-6">Weekly</td><td class="pr-6">4 days late</td><td>-0.57</td></tr>
+    <tr><td class="pr-6">Monthly</td><td class="pr-6">4 days late</td><td>-0.13</td></tr>
+    <tr><td class="pr-6">Monthly</td><td class="pr-6">in 4 days</td><td>0.13</td></tr>
+    <tr><td class="pr-6">Weekly</td><td class="pr-6">in 4 days</td><td>0.57</td></tr>
+  </table>
+  <p class="mb-3">One-time tasks have no cycle, so Intervally treats them like weekly tasks before the due date and daily tasks from then on. On a tie, the recurring task goes first.</p>
+  <p class="mb-6">When you check off a recurring task, it's scheduled a full cycle from today and moves to its new place within its layer. A one-time task you check off is done, and drops to the bottom of the View, below all the layers.</p>
+  <h2 class="text-2xl font-bold mb-4">How to do things</h2>
+
+  <h3 class="font-bold mb-1">Tasks</h3>
+  <ul class="list-disc pl-6 mb-3">
+    <li>To create a new task, use "New Task" at the end of the column you wish to add the task to. A title, priority and due date are required. For a recurring task, enter the Recurrence Cycle for how often you would like the task to be done. Leave it empty for a one-time task.</li>
+    <li>To edit a task, click a task's title.</li>
+    <li>To delete a task, click the trash icon on the task.</li>
+    <li>To reassign a task to a different View, drag the task to a View on the same Board.</li>
+    <li>To reassign a task to a View on another Board, click the task title to edit it and choose a View from another Board. All Views are available in the task edit popup.</li>
+  </ul>
+
+  <h3 class="font-bold mb-1">Views</h3>
+  <ul class="list-disc pl-6 mb-3">
+    <li>To create a view, use "New View" after the last column.</li>
+    <li>To reorder Views, drag a View by its grip (the icon left of the View title) to another position on the Board.</li>
+    <li>To move a View to another Board, drag it by its grip onto that Board in the sidebar. It becomes the last column on that Board.</li>
+    <li>Deleting a View that has tasks, moves its tasks to the Unassigned View.</li>
+  </ul>
+
+  <h3 class="font-bold mb-1">Boards</h3>
+  <ul class="list-disc pl-6 mb-3">
+    <li>To create a Board, use "New Board" at the end of the sidebar.</li>
+    <li>To reorder the Boards in the sidebar, drag them to the position you want them.</li>
+    <li>Deleting a Board that has Views, moves its Views to the Default Board.</li>
+  </ul>
+
+  <p class="mb-6">Every new user starts with a Default Board and an Unassigned View. They can't be renamed or deleted, and they catch any Views or tasks that aren't assigned elsewhere.</p>
+  </div>
 </div>
