@@ -3,19 +3,19 @@
   <%= link_to "← Back to Intervally", root_path, class: "text-sm text-blue-600 hover:underline self-start" %>
   <%# AI-assisted (Claude, Anthropic): help text drafted by the author, edited with AI help. %>
   <div class="flex-1 min-h-0 flex gap-8">
-    <nav class="hidden md:block w-48 shrink-0 overflow-y-auto">
+    <nav class="hidden md:block w-48 shrink-0 overflow-y-auto" data-turbo="false">
       <ul class="space-y-2 text-sm mt-4">
-        <li><a href="#why" class="text-blue-600 hover:underline">Why I built it</a></li>
+        <li><a href="#why" class="text-blue-600 hover:underline">Why I built Intervally</a></li>
         <li><a href="#looking-at" class="text-blue-600 hover:underline">What you're looking at</a></li>
         <li><a href="#how-i-use-it" class="text-blue-600 hover:underline">How I use it</a></li>
         <li><a href="#urgency" class="text-blue-600 hover:underline">How urgency works</a></li>
-        <li><a href="#how-to" class="text-blue-600 hover:underline">How to do things</a></li>
+        <li><a href="#how-to" class="text-blue-600 hover:underline">How-to basics</a></li>
         <li><a href="#before-sign-up" class="text-blue-600 hover:underline">Before you sign up</a></li>
         <li><a href="#getting-help" class="text-blue-600 hover:underline">Getting help</a></li>
       </ul>
     </nav>
     <div class="flex-1 min-h-0 overflow-y-auto">
-      <h2 id="why" class="text-2xl font-bold mt-4 mb-4">Why I built it</h2>
+      <h2 id="why" class="text-2xl font-bold mt-4 mb-4">Why I built Intervally</h2>
       <p class="mb-3">Intervally is primarily for managing recurring tasks. Most apps sort by due date, so every task 4 days overdue looks the same. In Intervally, they don't. A weekly task that's 4 days late has missed more than half its cycle, while a monthly task has slipped by very little of its 30-day cycle. Intervally weighs each task against its own cycle, so at the same priority, the weekly one comes first. The same applies before the due date: with two tasks due in 4 days, the monthly one comes first, since less of its cycle remains.</p>
       <p class="mb-6">I call this an urgency sort: it compares how far a task is from its due date with how often it recurs. This is why I built Intervally. I had seen only one app that did this, and it was discontinued several years ago.</p>
       <h2 id="looking-at" class="text-2xl font-bold mb-4">What you're looking at</h2>
@@ -36,7 +36,7 @@
       </table>
       <p class="mb-3">One-time tasks have no cycle, so Intervally treats them like weekly tasks before the due date and daily tasks from then on. On a tie, the recurring task goes first.</p>
       <p class="mb-6">When you check off a recurring task, it's scheduled a full cycle from today and moves to its new place within its layer. A one-time task you check off is done, and drops to the bottom of the View, below all the layers.</p>
-      <h2 id="how-to" class="text-2xl font-bold mb-4">How to do things</h2>
+      <h2 id="how-to" class="text-2xl font-bold mb-4">How-to basics</h2>
       
       <h3 class="font-bold mb-1">Tasks</h3>
       <ul class="list-disc pl-6 mb-3">

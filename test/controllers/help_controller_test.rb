@@ -7,6 +7,7 @@ class HelpControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", "How urgency works"
     assert_select "a[href=?]", root_path
+    assert_select "nav[data-turbo=?]", "false"
   end
 
   test "signed-in user can read the help page" do
